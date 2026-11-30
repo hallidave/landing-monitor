@@ -15,6 +15,57 @@ enum State {
 
 type StatusText = "FLYING" | "LANDING" | "ON_GROUND";
 
+/** Records the peak G over a landing sequence, including bounces. */
+class TouchdownGRecorder {
+
+    // ms captured after each ground contact. The sim's G FORCE is smoothed and
+    // peaks ~100 ms after contact. Samples before contact are not used: they
+    // include the flare, which can exceed a soft touchdown.
+    private readonly postWindow = 1000;
+    // log G samples around contacts (view with the Coherent GT debugger)
+    private readonly debug = false;
+
+    // G at the moment of contact (values are only published on change)
+    private lastG = 1.0;
+    private captureUntil = 0;
+
+    constructor(private readonly peakG: Subject<number>) {}
+
+    /** Called for every published G FORCE value. */
+    public sample(g: number, now = Date.now()): void {
+        this.lastG = g;
+        if (now <= this.captureUntil) {
+            this.log(`G capture ${g.toFixed(2)}`);
+            this.raisePeak(g);
+        }
+    }
+
+    /** First contact of a new landing. */
+    public newLanding(now = Date.now()): void {
+        this.peakG.set(1.0);
+        this.contact(now);
+    }
+
+    /** Any ground contact, including bounces. */
+    public contact(now = Date.now()): void {
+        this.log(`G contact ${this.lastG.toFixed(2)}`);
+        this.raisePeak(this.lastG);
+        this.captureUntil = now + this.postWindow;
+    }
+
+    private raisePeak(g: number): void {
+        if (g > this.peakG.get()) {
+            this.peakG.set(g);
+        }
+    }
+
+    private log(msg: string): void {
+        if (this.debug) {
+            console.log(msg);
+        }
+    }
+}
+
 class LandingController {
 
     // time on ground to longer be a bounce
@@ -28,10 +79,12 @@ class LandingController {
     private isTimerExpired = true;
     private statusText: Subject<StatusText>;
     private bounces: Subject<number>;
+    private gRecorder: TouchdownGRecorder;
 
-    constructor(statusText: Subject<StatusText>, bounces: Subject<number>) {
+    constructor(statusText: Subject<StatusText>, bounces: Subject<number>, gRecorder: TouchdownGRecorder) {
         this.statusText = statusText;
         this.bounces = bounces;
+        this.gRecorder = gRecorder;
     }
 
     setTimer(time: number): void {
@@ -70,6 +123,7 @@ class LandingController {
                 if (this.onGround) {
                     this.state = State.Touched;
                     this.setTimer(this.bounceTime);
+                    this.gRecorder.contact();
                 } else {
                     if (this.isTimerExpired) {
                         this.state = State.Flying;
@@ -86,6 +140,7 @@ class LandingController {
                     this.state = State.Touched;
                     this.setTimer(this.bounceTime);
                     this.bounceCount = 0;
+                    this.gRecorder.newLanding();
                 }
                 break;
             default:
@@ -126,8 +181,10 @@ export class LandingStatus extends DisplayComponent<LandingProps> {
 
     private statusText = Subject.create<StatusText>("ON_GROUND");
     private bounces = Subject.create<number>(0);
+    private peakG = Subject.create<number>(1.0);
 
-    private readonly controller = new LandingController(this.statusText, this.bounces);
+    private readonly gRecorder = new TouchdownGRecorder(this.peakG);
+    private readonly controller = new LandingController(this.statusText, this.bounces, this.gRecorder);
     private readonly statusRef = FSComponent.createRef<HTMLElement>();
     private readonly approachRef = FSComponent.createRef<HTMLElement>();
     private readonly touchdownRef = FSComponent.createRef<HTMLElement>();
@@ -138,6 +195,9 @@ export class LandingStatus extends DisplayComponent<LandingProps> {
         const tdEvents = props.bus.getSubscriber<LandingStatusEvents>();
         tdEvents.on("on_ground").whenChanged().handle((onGround) => {
             this.controller.eventOnGround(onGround);
+        });
+        tdEvents.on("gforce").withPrecision(2).handle(g => {
+            this.gRecorder.sample(g);
         });
     }
 
@@ -151,7 +211,7 @@ export class LandingStatus extends DisplayComponent<LandingProps> {
                     <ApproachDisplay bus={this.props.bus} />
                 </div>
                 <div ref={this.touchdownRef} style="display: block;">
-                    <TouchdownDisplay bus={this.props.bus} bounces={this.bounces} />
+                    <TouchdownDisplay bus={this.props.bus} bounces={this.bounces} peakG={this.peakG} />
                 </div>
             </div>
         );

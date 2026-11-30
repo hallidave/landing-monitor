@@ -611,6 +611,104 @@
           }
         }
       },
+      "LANDING.G_FORCE": {
+        "UUID": "9fa825c2-e437-4db1-8051-17da4af3cdf7",
+        "LastModifiedBy": "davem",
+        "LastModifiedDate": "2026-11-30 21:28:28",
+        "LocalizationStatus": "Active",
+        "Languages": {
+          "en-US": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationOk",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "de-DE": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "es-ES": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "fi-FI": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "fr-FR": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "it-IT": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "es-MX": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "ja-JP": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "nb-NO": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "nl-NL": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "pl-PL": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "pt-BR": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "pt-PT": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "ru-RU": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "sv-SE": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "zh-CN": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationNeeded",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "en-GB": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationOk",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          },
+          "en-AU": {
+            "Text": "G Force",
+            "LocalizationStatus": "TranslationOk",
+            "LastModifiedDate": "2026-11-30 21:28:28"
+          }
+        }
+      },
       "LANDING.HEIGHT_AGL": {
         "UUID": "cde541bb-1274-413c-9381-cb82103d8dcf",
         "LastModifiedBy": "davem",

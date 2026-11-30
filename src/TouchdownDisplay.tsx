@@ -7,6 +7,7 @@ import { Translate } from './Translate';
 interface TouchdownProps extends ComponentProps {
     bus: EventBus;
     bounces: Subscribable<number>;
+    peakG: Subscribable<number>;
 }
 
 export class TouchdownDisplay extends DisplayComponent<TouchdownProps> {
@@ -17,6 +18,7 @@ export class TouchdownDisplay extends DisplayComponent<TouchdownProps> {
     private bankAngleAbs = Subject.create<number>(0);
     private windDirection = Subject.create<number>(0);
     private windSpeed = Subject.create<number>(0);
+    private readonly peakGText = this.props.peakG.map(g => g.toFixed(2));
 
     // Approach wind before touchdown
     private appWindDirection = 0;
@@ -62,6 +64,11 @@ export class TouchdownDisplay extends DisplayComponent<TouchdownProps> {
                         <td class="name">{Translate.text("VERTICAL_SPEED")}</td>
                         <td class="value">{this.verticalSpeed}</td>
                         <td class="units">&nbsp;{Translate.text("FPM")}</td>
+                    </tr>
+                    <tr>
+                        <td class="name">{Translate.text("G_FORCE")}</td>
+                        <td class="value">{this.peakGText}</td>
+                        <td class="units">&nbsp;G</td>
                     </tr>
                     <tr>
                         <td class="name">{Translate.text("PITCH_ANGLE")}</td>
