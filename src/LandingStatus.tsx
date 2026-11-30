@@ -176,6 +176,6 @@ export class LandingStatus extends DisplayComponent<LandingProps> {
             } else {
                 this.statusRef.instance.style.animation = "on-ground 1s";
             }
-        });
+        }, true); // initialNotify: apply the current state, which may have changed before render
     }
 }
