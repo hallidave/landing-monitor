@@ -23,6 +23,7 @@ git clone https://github.com/hallidave/landing-monitor
 cd landing-monitor
 npm install
 npm run package
+npm run package:install
 ```
 
 ## Debugging
