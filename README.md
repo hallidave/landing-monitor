@@ -26,6 +26,18 @@ npm run package
 npm run package:install
 ```
 
+## Releasing
+
+Releases need the [GitHub CLI](https://cli.github.com/) (`gh`), signed in. From a clean `main`:
+
+```
+npm version patch        # or minor / major: bumps the version, commits, and tags it
+npm run package
+npm run release          # add -- --draft to review the release notes before publishing
+```
+
+`npm run release` checks that the package was built from the tagged commit with the right version, zips it, pushes `main` and the tag, and creates the GitHub release with the zip attached.
+
 ## Debugging
 
 You can view the console logs and other debugging information using the CoherentGT Debugger which ships with the MSFS 2024 SDK.

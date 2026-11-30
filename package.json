@@ -9,6 +9,7 @@
     "postbuild": "node scripts/copy.js src/LandingMonitor.html build/LandingMonitor.js build/LandingMonitor.css project/PackageSources/html_ui/InGamePanels/HallidaveLandingPanel",
     "package": "npm run build && \"%MSFS2024_SDK%\\Tools\\bin\\fspackagetool.exe\" -nopause .\\project\\LandingMonitorProject.xml",
     "package:install": "node scripts/install.js",
+    "release": "node scripts/release.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "version": "node scripts/copyversion.js && git add project/PackageDefinitions/hallidave-tool-landing.xml",
     "clean": "rmdir /s /q build project\\Packages project\\_PackageInt project\\PackageSources\\html_ui\\InGamePanels"

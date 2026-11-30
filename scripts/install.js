@@ -1,5 +1,6 @@
 import * as fs from "node:fs";
 import * as path from "node:path";
+import { PACKAGE_NAME, PACKAGE_DIR, checkPackageBuilt } from "./package-check.js";
 
 // Usage: node scripts/install.js
 // Copies the package built by `npm run package` into the MSFS 2024 Community folder,
@@ -8,9 +9,7 @@ import * as path from "node:path";
 // The Community folder is taken from the MSFS2024_COMMUNITY environment variable if set,
 // otherwise from InstalledPackagesPath in UserCfg.opt (MS Store or Steam install).
 
-const PACKAGE_NAME = "hallidave-tool-landing";
-const PANEL_JS = path.join("html_ui", "InGamePanels", "HallidaveLandingPanel", "LandingMonitor.js");
-const source = path.join("project", "Packages", PACKAGE_NAME);
+const source = PACKAGE_DIR;
 
 function fail(message) {
     console.error(`package:install: ${message}`);
@@ -35,17 +34,8 @@ function findCommunityFolder() {
         "Set MSFS2024_COMMUNITY to your Community folder instead.");
 }
 
-// fspackagetool's exit code is unreliable, so check the output itself: the package
-// must exist and contain exactly the JS from the latest `npm run build`.
-if (!fs.existsSync(path.join(source, "manifest.json")) || !fs.existsSync(path.join(source, "layout.json"))) {
-    fail(`${source} is missing or incomplete. Run \`npm run package\` first.`);
-}
-const builtJs = path.join("build", "LandingMonitor.js");
-const packagedJs = path.join(source, PANEL_JS);
-if (!fs.existsSync(builtJs)) fail(`${builtJs} is missing. Run \`npm run package\` first.`);
-if (!fs.existsSync(packagedJs) || !fs.readFileSync(packagedJs).equals(fs.readFileSync(builtJs))) {
-    fail(`${packagedJs} does not match ${builtJs}; the package is stale or the last package build failed.`);
-}
+const packageError = checkPackageBuilt();
+if (packageError) fail(packageError);
 
 const community = findCommunityFolder();
 if (!fs.statSync(community.dir, { throwIfNoEntry: false })?.isDirectory()) {
