@@ -6,9 +6,9 @@
   "type": "module",
   "scripts": {
     "build": "npx rollup -c",
-    "postbuild": "copyfiles -e build/tsconfig.tsbuildinfo -f src/LandingMonitor.html -f build/* project/PackageSources/html_ui/InGamePanels/HallidaveLandingPanel",
+    "postbuild": "node scripts/copy.js src/LandingMonitor.html build/LandingMonitor.js build/LandingMonitor.css project/PackageSources/html_ui/InGamePanels/HallidaveLandingPanel",
     "package": "npm run build && \"%MSFS2024_SDK%\\Tools\\bin\\fspackagetool.exe\" -nopause .\\project\\LandingMonitorProject.xml",
-    "package:update": "npm run build && copyfiles -f project/PackageSources/html_ui/InGamePanels/HallidaveLandingPanel/* project/Packages/hallidave-tool-landing/html_ui/InGamePanels/HallidaveLandingPanel",
+    "package:update": "npm run build && node scripts/copy.js project/PackageSources/html_ui/InGamePanels/HallidaveLandingPanel project/Packages/hallidave-tool-landing/html_ui/InGamePanels/HallidaveLandingPanel",
     "test": "echo \"Error: no test specified\" && exit 1",
     "version": "node scripts/copyversion.js && git add project/PackageDefinitions/hallidave-tool-landing.xml",
     "clean": "rmdir /s /q build project\\Packages project\\_PackageInt project\\PackageSources\\html_ui\\InGamePanels"
@@ -22,7 +22,6 @@
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-typescript": "^12.3.0",
     "@types/node": "^25.5.0",
-    "copyfiles": "^2.4.1",
     "rollup": "^4.60.1",
     "rollup-plugin-import-css": "^4.2.0",
     "ts-node": "^10.9.2",
